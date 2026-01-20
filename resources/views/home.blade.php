@@ -427,7 +427,7 @@
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                                 <!-- Profile Link -->
                                 <li>
-                                    <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                    <a class="dropdown-item" href="#">
                                         <i class="bi bi-person me-2"></i>
                                         {{ __('Profile') }}
                                     </a>

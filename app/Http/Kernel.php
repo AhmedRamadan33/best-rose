@@ -67,6 +67,7 @@ class Kernel extends HttpKernel
         'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
         'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
         'admin.access' => \App\Http\Middleware\AdminAccess::class,
-
+        'customer.access' => \App\Http\Middleware\CustomerAccess::class,
+        'check.user.active' => \App\Http\Middleware\CheckUserActive::class,
     ];
 }
