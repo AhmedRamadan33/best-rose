@@ -10,15 +10,19 @@ return new class extends Migration {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->foreignId('category_id')->nullable()->constrained('categories');
-            $table->string('sku')->nullable();
             $table->string('name');
             $table->string('slug')->unique();
+            $table->string('sku')->nullable();
             $table->text('description')->nullable();
-            $table->decimal('price', 10, 2); // يضل للسعر الأساسي
-            $table->integer('quantity')->default(0); // إجمالي المخزون
-            $table->json('attributes')->nullable(); // يضل للمواصفات العامة
+            $table->decimal('old_price', 10, 2)->nullable();
+            $table->decimal('price', 10, 2);
+            $table->integer('discount')->nullable();
+            $table->integer('quantity');
+            $table->json('attributes')->nullable(); 
             $table->boolean('is_active')->default(true);
-            $table->boolean('has_variations')->default(false); // حقل جديد
+            $table->boolean('is_limited')->default(false);
+            $table->enum('status', ['new', 'old'])->default('new');
+            $table->boolean('has_variations')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });
